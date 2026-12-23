@@ -1,0 +1,26 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "sergio.sousa",
+  "developer": "docling-project",
+  "category": "Productivity",
+  "description": "Docling Serve is an HTTP API for Docling — a document conversion engine\nthat turns PDF, DOCX, PPTX, XLSX, HTML and images into clean Markdown,\nJSON, or HTML.\n\nPowered by specialized AI models for layout analysis (DocLayNet) and\ntable structure recognition (TableFormer), it runs efficiently on\ncommodity CPU hardware. Ideal as a parsing backend for RAG pipelines:\nfeed it documents, get back structured Markdown ready for indexing.\n\nKey features:\n- REST API at /v1/convert/source (stable v1)\n- Built-in test UI at /ui and interactive docs at /docs\n- Supports PDF, DOCX, PPTX, XLSX, HTML, images, AsciiDoc, Markdown\n- Optional OCR for scanned documents (EasyOCR, Tesseract, RapidOCR)\n- Table structure extraction and layout-aware parsing\n- Models load on demand to keep idle memory low\n",
+  "tagline": "Document-to-Markdown conversion API for RAG pipelines",
+  "tips": {
+    "before_install": "**No configuration required to start** — defaults work out of the box.\n\n**First request is slow:** with models loading on demand, the very first\nconversion downloads and loads the AI models (DocLayNet, TableFormer).\nThis can take 1–2 minutes. Subsequent conversions are fast. The model\ncache persists in a volume, so this only happens once.\n\n**Memory:** idle footprint is low (models not loaded). During conversion\nit can use up to ~4 GB RAM. Avoid running large batch jobs alongside\nother heavy services.\n\n**After installation — verify it works:**\n1. Open the test UI at `http://[HOST-IP]:5001/ui` and convert a sample PDF\n2. Or check the API docs at `http://[HOST-IP]:5001/docs`\n3. API test (PDF text, OCR off):\n   ```\n   curl -X POST 'http://[HOST-IP]:5001/v1/convert/source' \\\n     -H 'Content-Type: application/json' \\\n     -d '{\"sources\":[{\"kind\":\"http\",\"url\":\"https://arxiv.org/pdf/2501.17887\"}],\"options\":{\"to_formats\":[\"md\"],\"do_ocr\":false,\"pdf_backend\":\"pypdfium2\"}}'\n   ```\n\n**Sending files:** use `/v1/convert/source` with `sources[kind=file]` and\n`base64_string` for full option control. The multipart endpoint\n`/v1/convert/file` ignores `do_ocr` and `pdf_backend`.\n\n**Pairs with LightRAG:** send PDFs here, get Markdown, then feed the\nMarkdown to LightRAG's input directory for indexing.\n"
+  },
+  "title": "Docling Serve",
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "id": "com.meioorc.docling-serve",
+  "version": "2026.12.23",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1953633730,
+    "arm64": 1870502479
+  }
+}

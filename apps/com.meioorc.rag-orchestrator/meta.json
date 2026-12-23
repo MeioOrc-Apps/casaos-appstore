@@ -1,0 +1,25 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "sergio.sousa",
+  "category": "Productivity",
+  "description": "RAG Orchestrator is an automated document ingestion and search pipeline\npowered by OpenSearch hybrid search (BM25 keyword + vector semantics).\n\nIt watches configured folders, detects new or changed files, converts\ndocuments to text, chunks and language-detects the content, optionally\ntranslates Portuguese to English via a local LLM (Ollama), embeds each\nchunk, and indexes everything into OpenSearch — all on a configurable\nschedule.\n\n**Features:**\n- Multi-format ingestion: Markdown, text, code, PDF, DOCX, PPTX, XLSX, images\n- Hybrid search: BM25 keyword + kNN vector (multilingual embeddings), fused\n  with Reciprocal Rank Fusion\n- LLM query enrichment (optional, via Ollama or OpenRouter)\n- MCP server on port 9700 for AI assistant integration\n- REST API for search, file management, and admin operations\n- Full web UI: folders, sync status, file browser, search, admin panel\n\n**v2.6 — Hybrid semantic search:**\n- kNN vector search over multilingual embeddings (fastembed, in-process,\n  or an external embedding service via EMBEDDING_ENDPOINT)\n- Weighted Reciprocal Rank Fusion of BM25 + vector; tune rrf_k,\n  minimum_should_match and per-method weights in the Admin UI\n- \"Reindex Vectors\" admin action + embedding progress on Status/Files\n- Search highlights, result pagination, folder edit toggles\n- Fix: editing watched files re-indexes cleanly (no chunk collision)\n\n**v2.3 — Bidirectional translation + configurable prompts:**\n- Every document now produces both `content_pt` and `content_en` in the index\n- English documents are translated to Portuguese; Portuguese to English\n- All three LLM prompts (PT→EN, EN→PT, query enrichment) configurable in Admin UI\n- Previously hardcoded prompts now editable without restart\n\n**v2.2 — Settings UI + pipeline improvements:**\n- Admin settings page: configure LLM models, translation, chunking without restart\n- Translation and enrichment disabled by default — configure when needed\n- Parse job now processes files in configurable batches (default 20)\n- OPENSEARCH_HOST and INPUT_DIR have sensible defaults — fewer required env vars\n- DOCLING_BASE_URL optional — only needed for scanned PDFs / images via OCR\n\n**v2.1 — Full web UI:**\n- Search page: query box, domain filter, LLM enrichment toggle, results with score\n- Admin page: pipeline stats, failed file/chunk listing, retry/reindex/forcemerge\n- Files page: parse status filter, domain filter, per-file reindex and soft-delete\n- Responsive layout: sidebar collapses to bottom nav on mobile\n\n**v2.0 — OpenSearch module (replaces LightRAG):**\n- Chunking + language detection (langdetect, middle-sample strategy)\n- Translation pipeline (PT→EN via Ollama or OpenRouter)\n- BM25 indexing with PT+EN analyzers\n- Search API with optional LLM enrichment and fallback\n- Admin API (stats, retry-failed, reindex-all, forcemerge)\n- MCP server with search, list_files, get_stats, reindex_file tools\n",
+  "tagline": "Automated document pipeline — watch, chunk, translate, search",
+  "tips": {
+    "before_install": "**Requirements before starting:**\n\n1. **OpenSearch** must be running — install the **OpenSearch** app from\n   this store first. RAG Orchestrator connects to it via\n   `http://host.docker.internal:9200` (the default `OPENSEARCH_HOST`).\n   No changes needed if you installed OpenSearch with default settings.\n\n2. **Ollama** (optional) — required for LLM translation (bidirectional:\n   PT→EN and EN→PT) and query enrichment. Set `OLLAMA_HOST` to your\n   Ollama instance. If not configured, each document is indexed in its\n   original language only and query enrichment is skipped.\n\n3. **Docling** (optional) — required only for **scanned PDFs and images**.\n   Digital PDFs and Office files (DOCX, PPTX, XLSX) are converted\n   in-process without Docling. Set `DOCLING_BASE_URL` only if you\n   need OCR for scanned documents or image files.\n\n**After installation:**\n- Open the web UI at `http://[HOST-IP]:8080`\n- Go to Folders → add host paths to watch\n- Go to Status → click \"Sync Now\" to run immediately\n- MCP server available at `http://[HOST-IP]:9700` for AI assistant tools\n\n**Upgrading from v2.5 or earlier (enable hybrid search):**\n- Existing chunks were indexed without vectors. Go to **Admin → Reindex\n  Vectors** once. It rebuilds the OpenSearch indices with vector support\n  and re-embeds every chunk (keeps translations; no re-parse). Watch\n  progress on the Status page. New/edited files are handled automatically.\n"
+  },
+  "title": "RAG Orchestrator",
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "id": "com.meioorc.rag-orchestrator",
+  "version": "2.6.3",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 654261845,
+    "arm64": 635943794
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "architectures": [
+    "amd64"
+  ],
+  "author": "sergio.sousa",
+  "category": "Productivity",
+  "description": "Self-hosted AI workspace. Chat, agents, deep research, memory, email, notes, and calendar — running on your own hardware.",
+  "title": "Odysseus",
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "id": "com.meioorc.odysseus",
+  "version": "2026.12.23",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1017500384
+  }
+}

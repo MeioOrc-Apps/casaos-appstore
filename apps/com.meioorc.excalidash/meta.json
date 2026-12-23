@@ -1,0 +1,26 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "sergio.sousa",
+  "developer": "ZimengXiong",
+  "category": "Productivity",
+  "description": "ExcaliDash is a self-hosted dashboard and organizer for Excalidraw. It\nadds a real server-side backend — database persistence, real-time\ncollaboration, and multi-user authentication — on top of the original\nExcalidraw editor, which by itself is a pure stateless client.\n\nThe official `excalidraw/excalidraw` image is only the static client:\nevery drawing lives in the browser's localStorage/IndexedDB. Clearing\nbrowser data, switching devices, or changing domains loses the drawing,\nbecause no copy ever existed on the server. ExcaliDash fixes this with\ntrue persistent storage (SQLite by default via Prisma, PostgreSQL\noptional) outside the browser.\n\nKey features:\n- Persistent storage of drawings, independent of any browser\n- Organize drawings into collections, with search\n- Automatic snapshot retention: version history and restore\n- Real-time collaboration between multiple users\n- Authentication: local and/or OIDC (Authentik, Keycloak, Dex)\n- Export/import for backup\n\nLicense: AGPL-3.0. Original project by ZimengXiong.\n",
+  "tagline": "Self-hosted Excalidraw with real persistence and collaboration",
+  "tips": {
+    "before_install": "**BETA project, single maintainer.** Back up your data regularly\n(the volume at `/DATA/AppData/excalidash/data`).\n\n**⚠️ REQUIRED — set `FRONTEND_URL` before first start:**\nSet it to the exact URL you open in the browser — scheme + host/IP +\nport — e.g. `http://192.168.1.50:6767`. If it does not match, the\nbackend rejects every login / setup request with `403 CSRF origin\nmismatch` and you cannot use the app at all. If you remap the host\nport (e.g. `6768:80`), put that same port here. Comma-separate to\nallow several origins: `http://192.168.1.50:6767,http://excalidash.lan`.\nDo NOT add an `https://` entry unless you actually terminate TLS on\nthat port — with `ENFORCE_HTTPS_REDIRECT=true` an https origin makes\nthe backend redirect everything to https and breaks plain-HTTP access.\n\n**Set secrets before first start (recommended):**\nGenerate two random values and set `JWT_SECRET` and `CSRF_SECRET`:\n```\nopenssl rand -hex 32\n```\nIf left as-is / empty, the backend auto-generates and persists them\nin the data volume — but they become tied to that volume only, so\nfix them explicitly if you want redeploy portability.\n\n**Security / exposure:**\nSecurity hardening (CSRF, login rate-limiting, auditing) was added\nincrementally across releases. Expose this only on your private\nnetwork / Tailscale — not directly via a public tunnel — until you\nhave validated the current hardening state. Keep `TRUST_PROXY=false`\nunless you sit behind a trusted reverse proxy that sanitizes headers.\n\n**Auth modes:** `AUTH_MODE=local` (default), `hybrid`, or\n`oidc_enforced`. For OIDC, uncomment and set the `OIDC_*` env vars on\nthe backend service (issuer URL, client id/secret, redirect URI).\n\n**Database:** SQLite by default (file in the data volume). To use\nPostgreSQL instead, set `DATABASE_PROVIDER=postgresql` and point\n`DATABASE_URL` at your Postgres instance.\n\n**Image provenance note:** images are published to Docker Hub manually\nby the maintainer (no CI build, no SLSA/cosign/SBOM). If that matters\nto you, build locally from the Dockerfiles in the source repo instead.\n\n**After installation:**\n- Open the web UI at `http://[HOST-IP]:6767`\n- Create your local account (first user), then start drawing\n"
+  },
+  "title": "ExcaliDash",
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "id": "com.meioorc.excalidash",
+  "version": "0.5.1",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 169527001,
+    "arm64": 168725376
+  }
+}

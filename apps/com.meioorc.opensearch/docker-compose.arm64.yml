@@ -1,0 +1,70 @@
+name: opensearch
+
+networks:
+  opensearch-network:
+    driver: bridge
+
+services:
+  opensearch:
+    image: opensearchproject/opensearch:latest@sha256:97bc5ff0d065db5fe152880ec0543d4202985a5aac96cd29bcaf646894b42bc1
+    restart: unless-stopped
+    environment:
+      - discovery.type=single-node
+      - bootstrap.memory_lock=true
+      - DISABLE_SECURITY_PLUGIN=true
+      - OPENSEARCH_JAVA_OPTS=-Xms1g -Xmx1g
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    ports:
+      - "9200:9200"
+    ulimits:
+      memlock:
+        soft: -1
+        hard: -1
+      nofile:
+        soft: 65536
+        hard: 65536
+    volumes:
+      - /DATA/AppData/opensearch/data:/usr/share/opensearch/data
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - opensearch-network
+
+  opensearch-dashboards:
+    image: opensearchproject/opensearch-dashboards:latest@sha256:ade8efe5ceb903802a20b82ab2441f17e972591fb586e821fc9edbd67332980a
+    restart: unless-stopped
+    environment:
+      - OPENSEARCH_HOSTS=http://opensearch:9200
+      - DISABLE_SECURITY_DASHBOARDS_PLUGIN=true
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:5601/api/status || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    ports:
+      - "5601:5601"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks:
+      - opensearch-network
+    depends_on:
+      opensearch:
+        condition: service_healthy
+
+x-casaos:
+  id: com.meioorc.opensearch
+  version: "2026.12.23"
+  icon: https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages/apps/com.meioorc.opensearch/assets/icon.png
+  index: /
+  main: opensearch-dashboards
+  port_map: "5601"
+  scheme: http
+  title:
+    custom: OpenSearch
+    en_US: OpenSearch

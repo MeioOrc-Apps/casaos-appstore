@@ -1,0 +1,76 @@
+name: excalidash
+
+networks:
+  excalidash-network:
+    driver: bridge
+
+services:
+  backend:
+    image: zimengxiong/excalidash-backend:0.5.1@sha256:b861a82ec6e1e7699768bd122d56b433f6f0b126dca93eed1b53e781653c49ec
+    restart: unless-stopped
+    networks:
+      - excalidash-network
+    environment:
+      DATABASE_PROVIDER: sqlite
+      DATABASE_URL: file:/app/prisma/dev.db
+      PORT: "8000"
+      NODE_ENV: production
+      AUTH_MODE: local
+      # REQUIRED. Must exactly match the URL you open in the browser
+      # (scheme + host/IP + port), or every auth/CSRF request returns 403.
+      # Replace with your ZimaOS host IP and the mapped frontend port below.
+      # Comma-separate to allow more than one origin (e.g. IP + hostname).
+      FRONTEND_URL: http://CHANGE-ME-HOST-IP:6767
+      # Keep "false" for plain-HTTP LAN access. If left "true" (upstream
+      # default) AND any FRONTEND_URL entry is https://, the backend
+      # redirects every request to that https host — which breaks if you
+      # are not actually terminating TLS on that port (ERR_SSL_PROTOCOL_ERROR).
+      # Only set "true" behind a reverse proxy that really serves https.
+      ENFORCE_HTTPS_REDIRECT: "false"
+      # Only enable behind a trusted reverse proxy that sanitizes headers.
+      TRUST_PROXY: "false"
+      # Fix these to random strings so tokens survive a redeploy / host move.
+      # If left empty, the backend auto-generates and persists them in the
+      # volume — but they are then tied to that volume only.
+      #   openssl rand -hex 32
+      JWT_SECRET: change-me-to-a-random-32-byte-hex-string
+      CSRF_SECRET: change-me-to-another-random-32-byte-hex-string
+      # --- OIDC (only if AUTH_MODE is hybrid or oidc_enforced) ---
+      # OIDC_PROVIDER_NAME: ""
+      # OIDC_ISSUER_URL: ""
+      # OIDC_CLIENT_ID: ""
+      # OIDC_CLIENT_SECRET: ""
+      # OIDC_REDIRECT_URI: ""
+    volumes:
+      - /DATA/AppData/excalidash/data:/app/prisma
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:8000/health', (r) => process.exit(r.statusCode === 200 ? 0 : 1))"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    image: zimengxiong/excalidash-frontend:0.5.1@sha256:e5ea3358d570308a6a87ea40532c48d1541cca8eb9cdf1cf332e783997253883
+    restart: unless-stopped
+    networks:
+      - excalidash-network
+    depends_on:
+      - backend
+    ports:
+      - "6767:80"
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://127.0.0.1:80"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+x-casaos:
+  id: com.meioorc.excalidash
+  version: "0.5.1"
+  main: frontend
+  icon: https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages/apps/com.meioorc.excalidash/assets/icon.png
+  title:
+    custom: ExcaliDash
+    en_US: ExcaliDash
+  port_map: "6767"
+  index: /

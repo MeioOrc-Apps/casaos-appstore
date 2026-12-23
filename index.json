@@ -1,0 +1,196 @@
+{
+  "version": 2,
+  "updated_at": "2026-12-23T19:03:44Z",
+  "app_count": 9,
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "apps": [
+    {
+      "id": "com.meioorc.art-catalog",
+      "title": "Art Catalog",
+      "tagline": "",
+      "category": "Media",
+      "categories": [
+        "media"
+      ],
+      "author": "sergio.sousa",
+      "developer": "",
+      "architectures": [
+        "amd64",
+        "arm64",
+        "arm"
+      ],
+      "icon": "/apps/com.meioorc.art-catalog/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.art-catalog/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.art-catalog/meta.json",
+      "content_hash": "6a73bc9f",
+      "version": "1.1.0"
+    },
+    {
+      "id": "com.meioorc.cronmaster",
+      "title": "Cronmaster",
+      "tagline": "",
+      "category": "Others",
+      "categories": [
+        "others"
+      ],
+      "author": "sergio.sousa",
+      "developer": "",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.meioorc.cronmaster/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.cronmaster/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.cronmaster/meta.json",
+      "content_hash": "c1adc9d0",
+      "version": "2026.12.23"
+    },
+    {
+      "id": "com.meioorc.docling-serve",
+      "title": "Docling Serve",
+      "tagline": "Document-to-Markdown conversion API for RAG pipelines",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "sergio.sousa",
+      "developer": "docling-project",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.meioorc.docling-serve/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.docling-serve/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.docling-serve/meta.json",
+      "content_hash": "8763320e",
+      "version": "2026.12.23"
+    },
+    {
+      "id": "com.meioorc.excalidash",
+      "title": "ExcaliDash",
+      "tagline": "Self-hosted Excalidraw with real persistence and collaboration",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "sergio.sousa",
+      "developer": "ZimengXiong",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.meioorc.excalidash/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.excalidash/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.excalidash/meta.json",
+      "content_hash": "0bb7d289",
+      "version": "0.5.1"
+    },
+    {
+      "id": "com.meioorc.lightrag",
+      "title": "LightRAG",
+      "tagline": "Graph-enhanced RAG — smarter answers from your own documents",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "sergio.sousa",
+      "developer": "HKUDS",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.meioorc.lightrag/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.lightrag/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.lightrag/meta.json",
+      "content_hash": "138b0eed",
+      "version": "2026.12.23"
+    },
+    {
+      "id": "com.meioorc.odysseus",
+      "title": "Odysseus",
+      "tagline": "",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "sergio.sousa",
+      "developer": "",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/com.meioorc.odysseus/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.odysseus/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.odysseus/meta.json",
+      "content_hash": "a9d6755a",
+      "version": "2026.12.23"
+    },
+    {
+      "id": "com.meioorc.opensearch",
+      "title": "OpenSearch",
+      "tagline": "Open-source search and analytics, free of single-vendor lock-in",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "sergio.sousa",
+      "developer": "OpenSearch Project",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.meioorc.opensearch/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.opensearch/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.opensearch/meta.json",
+      "content_hash": "2107554f",
+      "version": "2026.12.23"
+    },
+    {
+      "id": "com.meioorc.rag-orchestrator",
+      "title": "RAG Orchestrator",
+      "tagline": "Automated document pipeline — watch, chunk, translate, search",
+      "category": "Productivity",
+      "categories": [
+        "productivity"
+      ],
+      "author": "sergio.sousa",
+      "developer": "",
+      "architectures": [
+        "amd64",
+        "arm64"
+      ],
+      "icon": "/apps/com.meioorc.rag-orchestrator/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.rag-orchestrator/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.rag-orchestrator/meta.json",
+      "content_hash": "398b5915",
+      "version": "2.6.3"
+    },
+    {
+      "id": "com.meioorc.thermal-api",
+      "title": "Thermal API",
+      "tagline": "",
+      "category": "Others",
+      "categories": [
+        "others"
+      ],
+      "author": "sergio.sousa",
+      "developer": "",
+      "architectures": [
+        "amd64"
+      ],
+      "icon": "/apps/com.meioorc.thermal-api/assets/icon.png",
+      "thumbnail": "",
+      "compose_url": "/apps/com.meioorc.thermal-api/docker-compose.yml",
+      "meta_url": "/apps/com.meioorc.thermal-api/meta.json",
+      "content_hash": "f3394087",
+      "version": "1.1.0"
+    }
+  ]
+}

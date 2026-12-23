@@ -1,0 +1,23 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64",
+    "arm"
+  ],
+  "author": "sergio.sousa",
+  "category": "Media",
+  "description": "A self-hosted art catalog and moodboard application.",
+  "title": "Art Catalog",
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "id": "com.meioorc.art-catalog",
+  "version": "1.1.0",
+  "categories": [
+    "media"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 345617980,
+    "arm": 341768663,
+    "arm64": 343381434
+  }
+}

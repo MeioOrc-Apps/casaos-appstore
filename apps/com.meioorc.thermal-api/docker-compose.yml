@@ -1,0 +1,37 @@
+name: thermal-api
+
+services:
+  thermal-api:
+    image: sergiosjs/thermal-api:1.1.0
+    restart: unless-stopped
+    ports:
+      - "8666:8666"
+    volumes:
+      - /sys/class/thermal:/sys/class/thermal:ro
+      - /DATA/AppData/thermal-api/logs:/app/logs
+    environment:
+      - THERMAL_ZONE_PATH=/sys/class/thermal/thermal_zone1/temp
+      - POLL_INTERVAL=1.0
+      - WINDOW_SIZE=10
+      - SPIKE_THRESHOLD=1.0
+      - RISE_THRESHOLD=0.2
+      - DROP_THRESHOLD=-0.2
+      - ESP32_URL=http://192.168.3.114/status
+      - THERMAL_URL=/temp
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://localhost:8666/health', timeout=5).status == 200 else 1)"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
+
+x-casaos:
+  id: com.meioorc.thermal-api
+  version: "1.1.0"
+  main: thermal-api
+  icon: https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages/apps/com.meioorc.thermal-api/assets/icon.png
+  title:
+    custom: Thermal API
+    en_US: Thermal API
+  port_map: "8666"
+  index: /

@@ -1,0 +1,35 @@
+name: cronmaster
+
+services:
+  cronmaster:
+    image: ghcr.io/fccview/cronmaster:latest@sha256:eb50ce0a5a97990c7b1473b1e1d1bed433c323c14f00f6f1ce080dc9e2a8b896
+    container_name: cronmaster
+    user: "root"
+    pid: "host"
+    privileged: true
+    init: true
+    restart: unless-stopped
+    ports:
+      - "3013:3000"
+    environment:
+      AUTH_PASSWORD: "TROQUE_ANTES_DE_USAR"
+      HOST_CRONTAB_USER: root
+      TZ: America/Sao_Paulo
+      NODE_ENV: production
+      NEXT_PUBLIC_CLOCK_UPDATE_INTERVAL: "30000"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - /DATA/AppData/cronmaster/scripts:/app/scripts
+      - /DATA/AppData/cronmaster/data:/app/data
+      - /DATA/AppData/cronmaster/snippets:/app/snippets
+
+x-casaos:
+  id: com.meioorc.cronmaster
+  version: "2026.12.23"
+  main: cronmaster
+  icon: https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages/apps/com.meioorc.cronmaster/assets/icon.png
+  title:
+    custom: Cronmaster
+    en_US: Cronmaster
+  port_map: "3013"
+  index: /

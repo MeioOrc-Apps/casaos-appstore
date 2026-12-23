@@ -1,0 +1,21 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "sergio.sousa",
+  "category": "Others",
+  "description": "Visual web UI for managing cron jobs with human-readable syntax, live log streaming, Bash script editor, and Docker container control via socket. Schedule docker start/stop and any shell task visually. Requires privileged mode and host PID namespace to edit crontabs in real time. Change AUTH_PASSWORD before first use. Use only on trusted networks.",
+  "title": "Cronmaster",
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "id": "com.meioorc.cronmaster",
+  "version": "2026.12.23",
+  "categories": [
+    "others"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 102371954,
+    "arm64": 101963681
+  }
+}

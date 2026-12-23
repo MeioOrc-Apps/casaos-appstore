@@ -1,0 +1,68 @@
+name: rag-orchestrator
+
+networks:
+  rag-network:
+    driver: bridge
+
+services:
+  db:
+    image: postgres:16-alpine@sha256:a21b89cba8b1d2fde2c32d6bf5b50d540ab370ac05e93dfc63ad36a8893341ae
+    restart: unless-stopped
+    networks:
+      - rag-network
+    environment:
+      POSTGRES_DB: orchestrator
+      POSTGRES_USER: orchestrator
+      POSTGRES_PASSWORD: orchestrator
+    volumes:
+      - /DATA/AppData/rag-orchestrator/db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "orchestrator"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    image: sergiosjs/rag-orchestrator:2.6.3@sha256:f22cc26507c3814571b386b29613834424610ef8fc0f82a08225ce225d131aa6
+    restart: unless-stopped
+    networks:
+      - rag-network
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8080:8000"
+      - "9700:9700"
+    environment:
+      DATABASE_URL: postgresql+psycopg://orchestrator:orchestrator@db:5432/orchestrator
+      DOCLING_BASE_URL: http://host.docker.internal:5001
+      OPENSEARCH_HOST: http://host.docker.internal:9200
+      OPENSEARCH_INDEX_PREFIX: rag
+      DEFAULT_OWNER_USERNAME: default
+      SCAN_INTERVAL_MINUTES: "15"
+      PARSE_INTERVAL_MINUTES: "5"
+      TRANSLATE_INTERVAL_MINUTES: "1"
+      INDEX_INTERVAL_MINUTES: "1"
+      OLLAMA_HOST: http://host.docker.internal:11434
+      OPENROUTER_API_KEY: ""
+      TRANSLATE_WORKERS: "10"
+      MCP_PORT: "9700"
+      # Hybrid search embedding — local (in-process) by default.
+      # Set EMBEDDING_ENDPOINT to an HTTP URL to use an external service.
+      EMBEDDING_MODEL: sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+      EMBEDDING_ENDPOINT: ""
+    volumes:
+      - /DATA/AppData/rag-orchestrator/inputs:/data/inputs
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+x-casaos:
+  id: com.meioorc.rag-orchestrator
+  version: "2.6.3"
+  main: app
+  icon: https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages/apps/com.meioorc.rag-orchestrator/assets/icon.png
+  title:
+    custom: RAG Orchestrator
+    en_US: RAG Orchestrator
+  port_map: "8080"
+  index: /

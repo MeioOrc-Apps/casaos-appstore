@@ -1,0 +1,56 @@
+name: docling-serve
+
+networks:
+  docling-serve-network:
+    driver: bridge
+
+services:
+  docling-serve:
+    image: ghcr.io/docling-project/docling-serve-cpu:latest
+    container_name: docling-serve
+    restart: unless-stopped
+    networks:
+      - docling-serve-network
+    ports:
+      - "5001:5001"
+    volumes:
+      # cache dos modelos baixados — DEVE persistir, senão rebaixa a cada restart
+      - /DATA/AppData/docling-serve/cache:/opt/app-root/src/.cache
+    environment:
+      # imagem cpu não tem gradio; UI em /ui fica indisponível — usar /docs (Swagger)
+      - DOCLING_SERVE_ENABLE_UI=0
+      # não carrega modelos no boot; carrega sob demanda no 1º request (idle leve, crítico em RAM limitada)
+      - DOCLING_SERVE_LOAD_MODELS_AT_BOOT=false
+      # 1 worker basta para uso de baixa frequência e economiza RAM
+      - UVICORN_WORKERS=1
+      # threads de CPU para parsing
+      - DOCLING_NUM_THREADS=4
+      # limite de páginas por documento (cobre PDFs grandes de ~300 págs)
+      - DOCLING_SERVE_MAX_NUM_PAGES=1000
+      # 200 MB por arquivo
+      - DOCLING_SERVE_MAX_FILE_SIZE=209715200
+      # direciona o cache de modelos do HuggingFace para dentro do volume persistente
+      - HF_HOME=/opt/app-root/src/.cache/huggingface
+      # tempo máximo de espera por resposta inline (default 120s é curto para PDFs grandes)
+      - DOCLING_SERVE_MAX_SYNC_WAIT=600
+      # host/porta explícitos (defaults da imagem; blinda contra mudança futura)
+      - DOCLING_SERVE_HOST=0.0.0.0
+      - DOCLING_SERVE_PORT=5001
+    healthcheck:
+      # usa python (garantido na imagem base python-312-c9s); curl/wget não são garantidos
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:5001/health', timeout=5)"]
+      interval: 30s
+      timeout: 10s
+      start_period: 120s
+      retries: 5
+
+x-casaos:
+  id: com.meioorc.docling-serve
+  version: "2026.12.23"
+  main: docling-serve
+  icon: https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages/apps/com.meioorc.docling-serve/assets/icon.png
+  title:
+    custom: Docling Serve
+    en_US: Docling Serve
+  port_map: "5001"
+  index: /docs

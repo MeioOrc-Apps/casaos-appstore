@@ -1,0 +1,19 @@
+{
+  "architectures": [
+    "amd64"
+  ],
+  "author": "sergio.sousa",
+  "category": "Others",
+  "description": "CPU temperature monitoring API with sliding window trend analysis. Exposes /temp for ESP32 PWM cooler control and /docs for browser inspection.",
+  "title": "Thermal API",
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "id": "com.meioorc.thermal-api",
+  "version": "1.1.0",
+  "categories": [
+    "others"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 83030782
+  }
+}

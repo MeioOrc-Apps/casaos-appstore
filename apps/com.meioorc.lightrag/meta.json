@@ -1,0 +1,26 @@
+{
+  "architectures": [
+    "amd64",
+    "arm64"
+  ],
+  "author": "sergio.sousa",
+  "developer": "HKUDS",
+  "category": "Productivity",
+  "description": "LightRAG is a graph-enhanced Retrieval-Augmented Generation (RAG) engine.\nUnlike traditional RAG systems that rely only on vector similarity, LightRAG\nbuilds a knowledge graph from your documents — extracting entities and\nrelationships — and combines graph traversal with vector search for more\naccurate, context-aware answers.\n\nUpload your PDFs, Markdown files, DOCX, and more. Ask questions in natural\nlanguage. Get answers grounded in your own documents, with source citations.\n\nSupports local LLMs via Ollama or cloud providers (OpenAI, OpenRouter,\nGemini, Azure). The knowledge graph and vector index persist locally —\nyour data never leaves your server unless you choose a cloud LLM.\n\nKey features:\n- Hybrid retrieval: knowledge graph + vector search\n- Multiple query modes: naive, local, global, hybrid\n- Web UI with knowledge graph visualization\n- Ollama API emulation — add as a model source in Open WebUI\n- MCP server support for AI coding agents\n- REST API for document ingestion and querying\n",
+  "tagline": "Graph-enhanced RAG — smarter answers from your own documents",
+  "tips": {
+    "before_install": "**Required before starting:**\n\n1. Set `TOKEN_SECRET` to a random string (min 32 chars) — signs JWT tokens\n2. Set `AUTH_ACCOUNTS` to `username:password` (default: `admin:admin123`)\n3. Set `LLM_BINDING_API_KEY` to your OpenRouter API key (free at openrouter.ai)\n   — or switch to local Ollama: `LLM_BINDING=ollama`, `LLM_BINDING_HOST=http://host.docker.internal:11434`\n\n**Embedding (default: Ollama local):**\nRequires Ollama running with `bge-m3:latest` pulled (`ollama pull bge-m3`).\nFor cloud embeddings: set `EMBEDDING_BINDING=openai`, `EMBEDDING_BINDING_API_KEY`,\n`EMBEDDING_MODEL=text-embedding-3-large`, `EMBEDDING_DIM=3072`.\n\n⚠️ **Do not change embedding settings after the first document is processed** —\nthe vector index will be incompatible with a different model/dimension.\n\n**After installation:**\n- Open the web UI at `http://[HOST-IP]:9621/webui/`\n- Go to Documents → Upload files or place them in the inputs volume and click Scan\n- Go to Query to ask questions about your documents\n- The Knowledge Graph tab shows extracted entities and relationships\n- To use as a model in Open WebUI: add `http://[HOST-IP]:9621` as an Ollama source\n"
+  },
+  "title": "LightRAG",
+  "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
+  "id": "com.meioorc.lightrag",
+  "version": "2026.12.23",
+  "categories": [
+    "productivity"
+  ],
+  "min_memory": 0,
+  "min_image_size": {
+    "amd64": 1167903965,
+    "arm64": 1082469047
+  }
+}
