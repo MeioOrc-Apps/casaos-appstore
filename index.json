@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updated_at": "2026-12-23T19:03:44Z",
+  "updated_at": "2026-12-23T19:42:58Z",
   "app_count": 9,
   "base_url": "https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages",
   "apps": [
@@ -127,7 +127,7 @@
       "thumbnail": "",
       "compose_url": "/apps/com.meioorc.odysseus/docker-compose.yml",
       "meta_url": "/apps/com.meioorc.odysseus/meta.json",
-      "content_hash": "a9d6755a",
+      "content_hash": "1a272092",
       "version": "2026.12.23"
     },
     {
