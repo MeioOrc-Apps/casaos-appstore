@@ -45,12 +45,19 @@ A loja BigBear (`bigbeartechworld/big-bear-casaos`) ficou privada em 2026-11-04.
 | `ObsidianLiveSync` | `big-bear-obsidian-livesync` | `couchdb` |
 | `StirlingPDF` | `big-bear-stirling-pdf` | `stirlingtools/stirling-pdf` |
 
+Elas **não aparecem** na loja nova do ZimaOS 1.7 (`store.json`), de propósito: lá teriam botão de instalar, que criaria um segundo app por cima das mesmas pastas. Servem só ao catálogo antigo (zip), que cuida dos apps já instalados.
+
 **Cuidados ao mexer nelas:**
 
 - Não mude o `name` nem o nome dos serviços: é por eles que o painel liga o app instalado à receita. Se a lista de serviços for diferente, ele recusa a atualização.
 - Na atualização o painel troca só as imagens. Pastas, portas e senhas do app instalado são mantidas.
 - Suba uma versão por vez e teste numa cópia dos dados. No Nextcloud não pule versão principal (35 → 36 → 37), e não dá para voltar atrás sem restaurar o backup. As linhas `nextcloud` e `cron` têm que usar a mesma imagem.
 - Prefira sempre a imagem oficial do projeto.
+
+### Endereços da loja
+
+- **ZimaOS 1.7 ou mais novo:** `https://cdn.jsdelivr.net/gh/MeioOrc-Apps/casaos-appstore@gh-pages/store.json` (gerado pelo workflow `publicar-loja.yml`; app novo precisa de `id` e `version` no `x-casaos`)
+- **CasaOS e ZimaOS antigo:** `https://github.com/MeioOrc-Apps/casaos-appstore/archive/refs/heads/main.zip`
 
 ---
 

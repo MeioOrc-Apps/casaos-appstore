@@ -104,6 +104,8 @@ services:
       - NTFY_BASE_URL=http://localhost:8091
 
 x-casaos:
+  id: com.meioorc.odysseus
+  version: "2026.12.23"
   architectures:
     - amd64
   main: odysseus

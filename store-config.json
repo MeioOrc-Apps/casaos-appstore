@@ -1,0 +1,14 @@
+{
+  "version": 2,
+  "store_id": "com.meioorc.appstore",
+  "name": {
+    "en_US": "MeioOrc Apps",
+    "pt_BR": "MeioOrc Apps"
+  },
+  "description": {
+    "en_US": "Personal app store for ZimaOS and CasaOS.",
+    "pt_BR": "Loja pessoal de apps para ZimaOS e CasaOS."
+  },
+  "maintainer": "MeioOrc-Apps",
+  "url": "https://github.com/MeioOrc-Apps/casaos-appstore"
+}

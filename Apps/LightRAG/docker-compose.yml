@@ -69,6 +69,8 @@ services:
       retries: 5
 
 x-casaos:
+  id: com.meioorc.lightrag
+  version: "2026.12.23"
   architectures:
     - amd64
     - arm64
@@ -76,7 +78,7 @@ x-casaos:
   author: sergio.sousa
   developer: HKUDS
   category: Productivity
-  icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/lightrag.png
+  icon: https://raw.githubusercontent.com/HKUDS/LightRAG/main/assets/logo.png
   title:
     custom: LightRAG
     en_us: LightRAG

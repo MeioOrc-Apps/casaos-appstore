@@ -58,6 +58,8 @@ services:
         condition: service_healthy
 
 x-casaos:
+  id: com.meioorc.opensearch
+  version: "2026.12.23"
   architectures:
     - amd64
     - arm64

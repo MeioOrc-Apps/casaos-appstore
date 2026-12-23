@@ -58,6 +58,8 @@ services:
       - "5173:80"
 
 x-casaos:
+  id: com.meioorc.art-catalog
+  version: "1.1.0"
   architectures:
     - amd64
     - arm64

@@ -1,0 +1,46 @@
+name: Publicar loja (ZimaOS v2)
+
+# Gera store.json/index.json a partir de Apps/ e publica na branch gh-pages.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Apps/**'
+      - 'store-config.json'
+      - 'supported-languages.json'
+      - '.github/workflows/publicar-loja.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publicar-loja
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # As receitas herdadas da BigBear servem só para atualizar apps já instalados.
+      # Na loja nova elas teriam botão de instalar e criariam um segundo app com os
+      # mesmos nomes de container e pastas de dados.
+      - name: Tirar as receitas herdadas da BigBear
+        run: grep -lE '^# Receita original. Big Bear' Apps/*/docker-compose.yml | xargs -r -n1 dirname | xargs -r rm -rf
+
+      - uses: IceWhaleTech/build-appstore-action@v1
+        with:
+          source: .
+          output: dist
+          base-url: https://cdn.jsdelivr.net/gh/${{ github.repository }}@gh-pages
+
+      - name: Conferir se nenhum app ficou de fora
+        run: test "$(ls -d Apps/*/ | wc -l)" -eq "$(python3 -c 'import json;print(json.load(open("dist/index.json"))["app_count"])')"
+
+      - uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./dist

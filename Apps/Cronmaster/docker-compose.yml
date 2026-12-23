@@ -24,13 +24,15 @@ services:
       - /DATA/AppData/cronmaster/snippets:/app/snippets
 
 x-casaos:
+  id: com.meioorc.cronmaster
+  version: "2026.12.23"
   architectures:
     - amd64
     - arm64
   main: cronmaster
   author: sergio.sousa
-  category: Utilities
-  icon: "https://p.kagi.com/proxy/cronmaster.svg?c=Ht7STCpQNSWfd3kRFbtSkWf8Pcr5PFOvhmHGHjMebNfAR5-p3fbakoCUV2c9E8ctmTEywqZJYGckkRL1AhzMLDLFRWtPnu6-kUg1eHlrdQdc81NgRYofksUjVB1dKWBI"
+  category: Others
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/cronmaster.png
   title:
     custom: Cronmaster
     en_us: Cronmaster

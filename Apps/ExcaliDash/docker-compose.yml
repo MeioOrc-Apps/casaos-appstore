@@ -65,6 +65,8 @@ services:
       retries: 3
 
 x-casaos:
+  id: com.meioorc.excalidash
+  version: "0.5.1"
   architectures:
     - amd64
     - arm64

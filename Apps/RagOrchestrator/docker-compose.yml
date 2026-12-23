@@ -57,6 +57,8 @@ services:
       - "host.docker.internal:host-gateway"
 
 x-casaos:
+  id: com.meioorc.rag-orchestrator
+  version: "2.6.3"
   architectures:
     - amd64
     - arm64
