@@ -111,7 +111,7 @@ x-casaos:
   main: odysseus
   author: sergio.sousa
   category: Productivity
-  icon: https://cdn-icons-png.flaticon.com/512/4616/4616734.png
+  icon: https://cdn.jsdelivr.net/gh/homarr-labs/dashboard-icons/png/odysseus.png
   title:
     custom: Odysseus
     en_us: Odysseus
