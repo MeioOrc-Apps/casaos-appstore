@@ -29,6 +29,29 @@ Este repositório serve como uma App Store customizada para o CasaOS e ZimaOS. E
 | **OpenSearch** | Productivity | `5601` / `9200` | Motor de busca full-text (BM25) com interface visual via Dashboards. Fork open-source do Elasticsearch, Apache 2.0. |
 | **ExcaliDash** | Productivity | `6767` | Excalidraw self-hosted com persistência real (SQLite/PostgreSQL), coleções, histórico de versões, colaboração em tempo real e auth (local/OIDC). |
 
+### Vindos da loja BigBear
+
+A loja BigBear (`bigbeartechworld/big-bear-casaos`) ficou privada em 2026-11-04. Estas receitas foram trazidas da última cópia dela (licença MIT, em [`LICENSES/`](LICENSES/big-bear-casaos-MIT.txt)), para os apps já instalados continuarem recebendo atualização.
+
+| Pasta | App instalado (`name`) | Imagem |
+| --- | --- | --- |
+| `Nextcloud` | `big-bear-nextcloud` | `nextcloud` oficial (a da BigBear sumiu do Docker Hub) |
+| `OdysseusBigBear` | `big-bear-odysseus` | `sergiosjs/odysseus` (a da BigBear sumiu do Docker Hub) |
+| `Beszel` | `big-bear-beszel` | `henrygd/beszel` e `henrygd/beszel-agent` |
+| `CloudflaredWeb` | `big-bear-cloudflared-web` | `wisdomsky/cloudflared-web` |
+| `Dockhand` | `big-bear-dockhand` | `fnsys/dockhand` |
+| `Dozzle` | `big-bear-dozzle` | `amir20/dozzle` |
+| `Immich` | `big-bear-immich` | `ghcr.io/immich-app/*` |
+| `ObsidianLiveSync` | `big-bear-obsidian-livesync` | `couchdb` |
+| `StirlingPDF` | `big-bear-stirling-pdf` | `stirlingtools/stirling-pdf` |
+
+**Cuidados ao mexer nelas:**
+
+- Não mude o `name` nem o nome dos serviços: é por eles que o painel liga o app instalado à receita. Se a lista de serviços for diferente, ele recusa a atualização.
+- Na atualização o painel troca só as imagens. Pastas, portas e senhas do app instalado são mantidas.
+- Suba uma versão por vez e teste numa cópia dos dados. No Nextcloud não pule versão principal (35 → 36 → 37), e não dá para voltar atrás sem restaurar o backup. As linhas `nextcloud` e `cron` têm que usar a mesma imagem.
+- Prefira sempre a imagem oficial do projeto.
+
 ---
 
 ## 📦 Como adicionar um novo aplicativo à loja

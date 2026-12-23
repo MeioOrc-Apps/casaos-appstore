@@ -1,0 +1,82 @@
+# Receita original: Big Bear CasaOS App Store (BigBearTechWorld), licença MIT.
+# Ver LICENSES/big-bear-casaos-MIT.txt. A loja original ficou privada em 2026-11-04.
+# `name` e os nomes dos serviços NÃO podem mudar: é por eles que o painel liga
+# o app já instalado a esta receita. Na atualização, só a imagem é trocada.
+# Configuration for beszel setup
+
+# Name of the big-bear-beszel application
+name: big-bear-beszel
+# Service definitions for the big-bear-beszel application
+services:
+  # Service name: big-bear-beszel
+  # The `big-bear-beszel` service definition
+  big-bear-beszel:
+    # Name of the container
+    container_name: big-bear-beszel
+    # Image to be used for the container
+    image: henrygd/beszel:0.12.12
+    # Container restart policy
+    restart: unless-stopped
+    # Volumes to be mounted to the container
+    volumes:
+      - /DATA/AppData/$AppID/data:/beszel_data
+    # Ports mapping between host and container
+    ports:
+      # Mapping port 8090 of the host to port 8090 of the container
+      - "8090:8090"
+    x-casaos:
+      volumes:
+        - container: /beszel_data
+          description:
+            en_US: 'Container Path: /beszel_data'
+      ports:
+        - container: "8090"
+          description:
+            en_US: 'Container Port: 8090'
+  # O agente faz parte da instalação atual. Sem ele aqui o painel recusa atualizar,
+  # porque exige os mesmos serviços nos dois lados.
+  beszel-agent:
+    container_name: beszel-agent
+    image: henrygd/beszel-agent:latest
+    restart: unless-stopped
+    network_mode: host
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /DATA/AppData/$AppID/beszel_agent_data:/var/lib/beszel-agent
+    environment:
+      - LISTEN=45876
+      - KEY=
+      - TOKEN=
+      - HUB_URL=http://localhost:8090
+x-casaos:
+  # Supported CPU architectures for this application
+  architectures:
+    - amd64
+    - arm64
+  # Stable reverse-domain app identifier
+  id: com.bigbeartechworld.beszel
+  # Main service for this application
+  main: big-bear-beszel
+  # Detailed description for the application
+  description:
+    en_US: A lightweight server resource monitoring hub with historical data, docker stats, and alerts.
+  # Brief tagline for the application
+  tagline:
+    en_US: Server Monitoring Hub
+  # Developer's information
+  developer: henrygd
+  # Author of this particular configuration
+  author: BigBearTechWorld
+  # Icon URL for the application
+  icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/beszel.png
+  # Thumbnail image for the application (if any)
+  thumbnail: ""
+  # Title for the application
+  title:
+    en_US: Beszel
+  # Category under which the application falls
+  category: Developer
+  # Default port mapping for the application
+  port_map: "8090"
+  scheme: http
+  index: /
